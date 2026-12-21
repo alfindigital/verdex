@@ -1,14 +1,24 @@
-# Verdex — inspect the evidence before a DEX swap
+# Verdex: inspect the evidence before a DEX swap
 
-Verdex turns CoinMarketCap DEX observations into a deterministic, reviewable token assessment. It answers **what was observed in this sample, what is missing, and what to inspect next**. It does not predict price, prove intent, or provide financial advice.
+Verdex is a web tool for DEX traders. Paste a token contract, name, or ticker and it gives a reviewable assessment built from CoinMarketCap DEX data: what was observed in the sample, what is missing, and what to inspect next. Every claim links to a hashed CMC receipt. Built for the Build with CMC: API Hackathon.
 
-**Track:** Markets & Trading Tools · **Demo:** recorded replay by default · **CMC integration:** server-side API client with receipts
+**Try it: https://verdex-alpha.vercel.app** (recorded replay mode, no API key needed)
+
+Not financial advice. Verdex does not predict price or prove intent. Positive output means no known flag in the reviewed sample; it is not a clearance.
+
+## What it does
+
+- Assesses a token in four separate areas: SAFETY, FLOW, LIQUIDITY, and PUMP.
+- Shows observed sell makers, pool depth, LP changes, and provider-reported security flags from CMC DEX endpoints.
+- Marks missing data as unknown, never as zero or clean.
+- Shows source receipts (status, SHA-256, time) and a download button for the evidence JSON.
+- Ships with 301 committed snapshots you can replay offline without a key.
 
 ## Why it exists
 
 Contract scanners answer whether a token *could* rug. A trader also needs to see whether the observed swap flow is concentrated, whether sells were observed, whether LP evidence is available, and whether a vendor-reported security flag exists. Verdex keeps those questions separate across SAFETY, FLOW, LIQUIDITY, and PUMP.
 
-The product reports **observed sell makers** in the sampled rows. It does not call them independent wallets or smart money. Positive output means no known flag in the reviewed sample; it is not a clearance.
+The product reports **observed sell makers** in the sampled rows. It does not call them independent wallets or smart money.
 
 ## What a judge can verify offline
 
@@ -70,7 +80,9 @@ request policy → identity resolver → strict parsers → nullable metrics
 
 Key modules: `src/lib/address.ts`, `src/lib/dex.ts`, `src/engine/metrics.ts`, `src/engine/coverage.ts`, `src/engine/rules.ts`, `src/engine/evidence.ts`, `src/lib/verdict-store.ts`.
 
-## Local setup
+## Run locally
+
+Requires Node 24 and pnpm.
 
 ```powershell
 pnpm install --frozen-lockfile
@@ -81,10 +93,14 @@ The live key is read only from the server environment. Do not commit `.env.local
 
 ## Project documents
 
-- [`docs/DEMO-WALKTHROUGH.md`](docs/DEMO-WALKTHROUGH.md) — 60-second judge path
-- [`docs/evidence/validation-matrix.md`](docs/evidence/validation-matrix.md) — PASS/UNVERIFIED release matrix
-- [`docs/evidence/2026-09-29-capability-check.md`](docs/evidence/2026-09-29-capability-check.md) — provider-contract evidence boundary
-- [`docs/USER-CHECK.md`](docs/USER-CHECK.md) — participant utility test plan
-- [`HANDOFF.md`](HANDOFF.md) and [`SUBMISSION.md`](SUBMISSION.md) — current execution and publishing handoff
+- [`docs/DEMO-WALKTHROUGH.md`](docs/DEMO-WALKTHROUGH.md) - 60-second judge path
+- [`docs/evidence/validation-matrix.md`](docs/evidence/validation-matrix.md) - PASS/UNVERIFIED release matrix
+- [`docs/evidence/2026-09-29-capability-check.md`](docs/evidence/2026-09-29-capability-check.md) - provider-contract evidence boundary
+- [`docs/USER-CHECK.md`](docs/USER-CHECK.md) - participant utility test plan
+- [`HANDOFF.md`](HANDOFF.md) and [`SUBMISSION.md`](SUBMISSION.md) - current execution and publishing handoff
 
 Built for Build with CMC: API Hackathon. The repository does not claim a prize, user adoption, or live capability that has not been verified.
+
+## License
+
+MIT (see `LICENSE`). Market data remains the property of CoinMarketCap.
