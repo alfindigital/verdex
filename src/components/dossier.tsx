@@ -6,6 +6,7 @@
 // that carry a dossier — v1 archives get an honest redaction strip instead.
 
 import { fmtNum, fmtUsd, Stat } from "./viz";
+import { firstLink } from "@/lib/verdict-display";
 import type { TokenDossier } from "@/lib/verdict-types";
 
 const shortAddr = (a: string) => (a.length > 20 ? `${a.slice(0, 10)}…${a.slice(-8)}` : a);
@@ -39,6 +40,9 @@ function MonoCell({ v, title }: { v: string; title?: string }) {
 
 export function DossierSections({ d }: { d: TokenDossier }) {
   const { profile, market, windowStats, pools, topSwaps, recentSwaps, lpEvents, security, global } = d;
+  const website = firstLink(profile.website);
+  const twitter = firstLink(profile.twitter);
+  const telegram = firstLink(profile.telegram);
   return (
     <>
       {/* ——— Token dossier ——— */}
@@ -57,11 +61,11 @@ export function DossierSections({ d }: { d: TokenDossier }) {
           {profile.firstPoolAt && <div className="flex items-center gap-2"><span className="w-16 shrink-0 text-[10px] uppercase tracking-widest text-dim">first pool</span><span className="text-dim">{profile.firstPoolAt.slice(0, 10)}</span></div>}
           {profile.tokenSource && <div className="flex items-center gap-2"><span className="w-16 shrink-0 text-[10px] uppercase tracking-widest text-dim">source</span><span className="text-dim">{profile.tokenSource}</span></div>}
         </div>
-        {(profile.website || profile.twitter || profile.telegram || profile.tradeUrl || profile.cexNames.length > 0) && (
+        {(website || twitter || telegram || profile.tradeUrl || profile.cexNames.length > 0) && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {profile.website && <a href={profile.website} target="_blank" rel="noopener noreferrer" className="btn-ghost">website ↗</a>}
-            {profile.twitter && <a href={profile.twitter} target="_blank" rel="noopener noreferrer" className="btn-ghost">x ↗</a>}
-            {profile.telegram && <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className="btn-ghost">telegram ↗</a>}
+            {website && <a href={website} target="_blank" rel="noopener noreferrer" className="btn-ghost">website ↗</a>}
+            {twitter && <a href={twitter} target="_blank" rel="noopener noreferrer" className="btn-ghost">x ↗</a>}
+            {telegram && <a href={telegram} target="_blank" rel="noopener noreferrer" className="btn-ghost">telegram ↗</a>}
             {profile.tradeUrl && <a href={profile.tradeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">trade ↗</a>}
             {profile.cexNames.slice(0, 6).map((n) => (
               <span key={n} className="chip" title="CMC-listed exchange">{n}</span>
