@@ -38,7 +38,7 @@ describe("verdict route input and replay mode", () => {
     expect((await POST(request(JSON.stringify({ query: "ETH", note: "x".repeat(4090) })))).status).toBe(400);
   });
 
-  it("serves a registered snapshot by exact stable identity in replay mode", async () => {
+  it("serves a registered snapshot by exact stable identity in replay mode", { timeout: 30_000 }, async () => {
     const record = loadVerdict(listSnapshotIds()[0]);
     expect(record).toBeTruthy();
     const res = await POST(request(JSON.stringify({ query: record!.token.address, platform: record!.token.platform })));

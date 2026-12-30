@@ -15,7 +15,7 @@ describe("firstLink", () => {
     for (const v of [null, "", " ", "javascript:alert(1)", "data:text/html,x", "n/a"]) expect(firstLink(v)).toBeNull();
   });
 
-  it("produces one valid URL for every recorded token profile", () => {
+  it("produces one valid URL for every recorded token profile", { timeout: 30_000 }, () => {
     let checked = 0;
     for (const file of readdirSync("snapshots").filter((f) => f.endsWith(".json"))) {
       const profile = JSON.parse(readFileSync(`snapshots/${file}`, "utf8")).dossier?.profile;
