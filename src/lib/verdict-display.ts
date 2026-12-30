@@ -33,10 +33,10 @@ export function displayFor(v: { schemaVersion?: number; result: { verdict: strin
 /** CMC puts several addresses in one field ("https://a.org/,https://b.org") and sometimes drops the scheme
  * ("t.me/name"). Return the first usable web link, or null. */
 export function firstLink(field: string | null): string | null {
-  for (const part of (field ?? "").split(",")) {
-    const link = part.trim();
-    if (/^https?:\/\/\S+$/i.test(link)) return link;
-    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(link)) return `https://${link}`;
+  for (const part of (field ?? "").split(/,(?=\s*(?:https?:\/\/|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/:,?#]|\s*$)))/i)) {
+    const value = part.trim();
+    const link = /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(value) ? `https://${value}` : value;
+    if (/^https?:\/\/\S+$/i.test(link) && URL.canParse(link)) return link;
   }
   return null;
 }

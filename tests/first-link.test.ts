@@ -7,6 +7,20 @@ describe("firstLink", () => {
     expect(firstLink("https://holochain.org/,https://holo.host")).toBe("https://holochain.org/");
   });
 
+  it("preserves commas in paths and query values", () => {
+    for (const url of ["https://example.org/2026,12/report", "https://example.org/?ids=btc,eth"]) {
+      expect(firstLink(url)).toBe(url);
+    }
+    expect(firstLink("https://example.org/a,b, https://second.org")).toBe("https://example.org/a,b");
+    expect(firstLink("example.org/a,b,t.me/name")).toBe("https://example.org/a,b");
+  });
+
+  it("skips invalid ports before choosing a link", () => {
+    expect(firstLink("https://example.org:bad,https://second.example.org")).toBe("https://second.example.org");
+    expect(firstLink("https://example.org:65536")).toBeNull();
+    expect(firstLink("https://example.org:8080")).toBe("https://example.org:8080");
+  });
+
   it("adds https to an address without a scheme", () => {
     expect(firstLink("t.me/motheriggy")).toBe("https://t.me/motheriggy");
   });
